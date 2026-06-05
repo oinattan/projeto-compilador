@@ -5,7 +5,7 @@
 ![Referência](https://img.shields.io/badge/Ref-Compiladores_para_Humanos-orange)
 
 ## 📝 Contexto do Projeto
-Este projeto foi concebido por Natan Gomes, João Marcioni e João Armando para a criação de um compilador didático funcional. O foco principal é a aplicação prática da teoria de compiladores, utilizando como base a estrutura conceitual do guia **Compiladores para Humanos**.
+Este projeto foi concebido por **Natan Gomes**, **João Marcioni** e **João Armando** para a criação de um compilador didático funcional. O foco principal é a aplicação prática da teoria de compiladores, utilizando como base a estrutura conceitual do guia **Compiladores para Humanos**.
 
 ---
 
