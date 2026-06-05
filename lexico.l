@@ -98,7 +98,7 @@ PERCENT_PAD {DIGITO}+"%"
 
  /* COMENTARIOS — ignorados */
 "//".*                      { }
-"/*"([^*]|\*+[^*/])*\*+"/"  { }
+"/*"([^*]|\*+[^*/])*\*+"*/"  { }
 
  /* ESPACOS — ignorados */
 [ \t\r\n]+  { }

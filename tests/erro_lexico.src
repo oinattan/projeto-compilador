@@ -1,0 +1,10 @@
+// Teste de Erro Lexico
+
+int x = 10;
+string s = "ok";
+
+@ // ERRO: caractere nao reconhecido
+# // ERRO: caractere nao reconhecido
+
+x = 12.34.56; // ERRO: token invalido (ponto extra)
+"string sem fim

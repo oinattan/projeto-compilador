@@ -1,10 +1,22 @@
-// Teste de Erro Semantico
+// Teste de Erros Semanticos (didatico)
 
+// 1) Declaracoes corretas
 int a = 10;
 string b = "teste";
+bool ok = true;
 
-a = b; // ERRO: Atribuindo string para int
-int a = 20; // ERRO: Redeclaracao
-c = 5; // ERRO: c nao existe
+// 2) Erros de atribuicao e tipo
+a = b;                 // ERRO: string -> int
+int soma = a + b;      // ERRO: int + string
+ok = a;                // ERRO: int -> bool
 
-int soma = a + b; // ERRO: soma int com string
+// 3) Redeclaracao
+int a = 20;            // ERRO: redeclaracao de 'a'
+
+// 4) Uso de variavel nao declarada
+c = 5;                 // ERRO: 'c' nao declarada
+
+// 5) Condicao booleana invalida
+if (a) {               // ERRO: condicao deve ser bool
+	print("erro");
+}

@@ -7,6 +7,8 @@
    ╚══════════════════════════════════════════════════════════════╝ */
 
 #include "ast.h"
+#include "interpreter.h"
+#include "tac.h"
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -33,6 +35,14 @@ void rodarAnalise() {
     std::cout << "  Iniciando Analise Semantica...\n";
     rootProgram->checkSemantic();
     std::cout << "  Resultado: Analise Semantica concluida.\n\n";
+
+    std::cout << "  Executando Interpretador (demo)...\n";
+    Interpreter interp;
+    interp.execute(rootProgram);
+
+    std::cout << "  Gerando three-address code (out.tac)...\n";
+    generateTAC(rootProgram, "out.tac");
+    std::cout << "  Geracao TAC concluida: out.tac\n\n";
   } else {
     std::cout << "  Resultado: Falha. Encontrados erros sintaticos.\n\n";
   }

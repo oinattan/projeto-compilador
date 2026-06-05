@@ -33,7 +33,7 @@ lex.yy.cc: lexico.l sintatico.tab.h
 
 # ── Passo 3: g++ compila tudo ────────────────────────────────────
 $(TARGET): sintatico.tab.c lex.yy.cc src/main.cpp src/ast.cpp src/symtable.cpp
-	$(CXX) $(CXXFLAGS) -o $(TARGET) sintatico.tab.c lex.yy.cc src/main.cpp src/ast.cpp src/symtable.cpp
+	$(CXX) $(CXXFLAGS) -o $(TARGET) sintatico.tab.c lex.yy.cc src/main.cpp src/ast.cpp src/symtable.cpp src/interpreter.cpp src/tac.cpp
 
 # ── Modo arquivo ─────────────────────────────────────────────────
 test: $(TARGET)
