@@ -54,18 +54,6 @@ Interpreter::Interpreter() {}
 
 static Value evalExpr(Runtime& rt, Expr* e);
 
-static Value evalLiteral(Expr* e) {
-    if (auto li = dynamic_cast<LiteralIntExpr*>(e)) return Value(li->value);
-    if (auto lf = dynamic_cast<LiteralFloatExpr*>(e)) return Value(lf->value);
-    if (auto lb = dynamic_cast<LiteralBoolExpr*>(e)) return Value(lb->value);
-    if (auto ls = dynamic_cast<LiteralStringExpr*>(e)) return Value(ls->value);
-    return Value(0);
-}
-
-static Value toFloatIfNeeded(const Value& v) {
-    if (std::holds_alternative<int>(v)) return Value((float)std::get<int>(v));
-    return v;
-}
 
 static Value evalBinary(Runtime& rt, BinaryExpr* be) {
     Value L = evalExpr(rt, be->left);

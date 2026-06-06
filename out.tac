@@ -5,13 +5,9 @@
 a = 10
 b = ""teste""
 ok = 1
-a = b
-t1 = a + b
-soma = t1
-ok = a
-a = 20
+c = 20
 c = 5
-if_false a goto L1
+if_false ok goto L1
 print ""erro""
 goto L2
 L1:

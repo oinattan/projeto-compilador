@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compilador Didático — Dashboard de Execução</title>
+  <!-- Google Fonts: Inter and JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background decorative glows -->
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <header>
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-symbol">⚙️</span>
+        <div class="logo-text">
+          <h1>Compilador<span>Didático</span></h1>
+          <span class="version">Painel de Controle do Compilador | Flex + Bison + C++</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="compiler-status" id="compilerStatus">
+        <span class="status-indicator yellow"></span>
+        <span class="status-label">Compilador pronto</span>
+      </div>
+      <button class="btn btn-secondary btn-icon" id="btnCompile">
+        <span class="icon">🔨</span>
+        <span>Recompilar C++</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT PANEL: Editor & Test Loader -->
+    <section class="panel editor-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="pulse-dot"></span>
+          <span>Editor de Código</span>
+        </div>
+        <div class="file-loader">
+          <select id="selectTestFile" title="Carregar arquivo de teste">
+            <option value="">-- Criar Novo Código --</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="editor-container">
+        <div class="editor-wrapper">
+          <div class="line-numbers" id="lineNumbers">1</div>
+          <textarea id="codeEditor" spellcheck="false" placeholder="// Digite seu código fonte aqui ou carregue um arquivo acima...&#10;int x = 10;&#10;print(x);&#10;return x;"></textarea>
+        </div>
+      </div>
+
+      <div class="editor-footer">
+        <div class="file-actions">
+          <input type="text" id="inputFileName" placeholder="nome_teste.src" title="Nome do arquivo para salvar">
+          <button class="btn btn-secondary btn-sm" id="btnSaveTest" title="Salvar código atual no arquivo acima">
+            <span>💾</span> Salvar Arquivo
+          </button>
+        </div>
+        <div class="execution-actions">
+          <button class="btn btn-ghost" id="btnClearCode">Limpar</button>
+          <button class="btn btn-primary btn-glow" id="btnRunCode">
+            <span class="icon">▶</span> Executar Código
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: Tabs & Outputs -->
+    <section class="panel output-panel">
+      <div class="tabs-header">
+        <button class="tab-link active" data-tab="tab-terminal">
+          <span class="tab-icon">💻</span> Terminal
+        </button>
+        <button class="tab-link" data-tab="tab-tac">
+          <span class="tab-icon">⚡</span> Código TAC
+        </button>
+        <button class="tab-link" data-tab="tab-tests">
+          <span class="tab-icon">🧪</span> Suíte de Testes
+        </button>
+        <button class="tab-link" data-tab="tab-build">
+          <span class="tab-icon">🪵</span> Build Logs
+        </button>
+      </div>
+
+      <div class="tabs-content">
+        <!-- TAB 1: Terminal -->
+        <div class="tab-pane active" id="tab-terminal">
+          <div class="terminal-container">
+            <div class="terminal-header">
+              <span class="terminal-title">Saída do Processo do Compilador</span>
+              <button class="terminal-clear" id="btnClearTerminal">Limpar Saída</button>
+            </div>
+            <div class="terminal-body" id="terminalOutput">
+              <div class="terminal-welcome">
+                <p class="muted">// Pressione "▶ Executar Código" para rodar as análises léxica, sintática e semântica.</p>
+                <p class="muted">// O interpretador executará a árvore sintática (AST) se não houver erros.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: TAC -->
+        <div class="tab-pane" id="tab-tac">
+          <div class="tac-container">
+            <div class="tac-header">
+              <span class="tac-title">Código Intermediário de 3 Endereços (out.tac)</span>
+              <button class="btn btn-secondary btn-sm" id="btnCopyTac">Copiar Código</button>
+            </div>
+            <div class="tac-body">
+              <pre id="tacOutput" class="placeholder-text">// Execute um código com sucesso para gerar o TAC.</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Test Suite -->
+        <div class="tab-pane" id="tab-tests">
+          <div class="tests-suite-container">
+            <div class="tests-header">
+              <div class="tests-title-group">
+                <h3>Execução Geral de Testes</h3>
+                <p class="muted-text">Roda automaticamente todos os arquivos da pasta tests/</p>
+              </div>
+              <button class="btn btn-primary" id="btnRunAllTests">🧪 Rodar Todos os Testes</button>
+            </div>
+
+            <div class="tests-summary" id="testsSummary" style="display: none;">
+              <div class="summary-card">
+                <span class="summary-num total" id="sumTotal">0</span>
+                <span class="summary-label">Total</span>
+              </div>
+              <div class="summary-card text-success">
+                <span class="summary-num success" id="sumSuccess">0</span>
+                <span class="summary-label">Aprovados</span>
+              </div>
+              <div class="summary-card text-danger">
+                <span class="summary-num danger" id="sumFailed">0</span>
+                <span class="summary-label">Falhas</span>
+              </div>
+            </div>
+
+            <div class="tests-grid" id="testsGrid">
+              <!-- Cards de testes inseridos dinamicamente -->
+              <div class="loading-placeholder">Carregando suíte de testes...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Build Logs -->
+        <div class="tab-pane" id="tab-build">
+          <div class="build-container">
+            <div class="build-header">
+              <span class="build-title">Histórico de Compilação do compilador.exe (C++)</span>
+            </div>
+            <div class="build-body">
+              <pre id="buildOutput" class="placeholder-text">// Nenhuma build efetuada nesta sessão. Clique em "Recompilar C++" para compilar o projeto.</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast">Notificação</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
