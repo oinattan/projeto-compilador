@@ -1,11 +1,11 @@
 # Projeto: Construção de um Compilador Didático
 
-![Status](https://img.shields.io/badge/Status-Em_Desenvolvimento-yellow)
+![Status](https://img.shields.io/badge/Status-Concluído-green)
 ![Nível](https://img.shields.io/badge/Posi%C3%A7%C3%A3o-S%C3%AAnior-blue)
 ![Referência](https://img.shields.io/badge/Ref-Compiladores_para_Humanos-orange)
 
 ## 📝 Contexto do Projeto
-Este projeto foi concebido sob a liderança de um desenvolvedor sênior para a criação de um compilador didático funcional. O foco principal é a aplicação prática da teoria de compiladores, utilizando como base a estrutura conceitual do guia **Compiladores para Humanos**.
+Este projeto foi concebido por **Natan Gomes**, **João Marcioni** e **João Armando** para a criação de um compilador didático funcional. O foco principal é a aplicação prática da teoria de compiladores, utilizando como base a estrutura conceitual do guia **Compiladores para Humanos**.
 
 ---
 
@@ -140,3 +140,6 @@ set PATH=C:\msys64\ucrt64\bin;%PATH%
 ```
 
 Se funcionar após isso, a correção definitiva é adicionar `C:\msys64\ucrt64\bin` ao PATH do Windows.
+
+## 📄 Licença
+Este material é destinado exclusivamente para fins educacionais da disciplina de Compiladores do curso de Ciências da Computação da UNIC.
